@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Manajemen Produk Toko Online</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { color: #2c3e50; }
+    .produk { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
+    form { margin-bottom: 20px; }
+    input { padding: 6px; margin: 5px; }
+    button { padding: 6px 10px; margin: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>📦 Manajemen Produk</h2>
+
+  <!-- Form Tambah Produk -->
+  <form id="formProduk">
+    <input type="number" id="idProduk" placeholder="ID Produk" required>
+    <input type="text" id="namaProduk" placeholder="Nama Produk" required>
+    <input type="number" id="hargaProduk" placeholder="Harga Produk" required>
+    <button type="submit">Tambah Produk</button>
+  </form>
+
+  <!-- Daftar Produk -->
+  <div id="daftarProduk"></div>
+
+  <script>
+    // === Data Produk Awal (minimal 5) ===
+    let produkList = [
+      { id: 1, nama: "Laptop", harga: 12000000 },
+      { id: 2, nama: "Smartphone", harga: 5000000 },
+      { id: 3, nama: "Headset", harga: 500000 },
+      { id: 4, nama: "Keyboard", harga: 350000 },
+      { id: 5, nama: "Mouse", harga: 150000 }
+    ];
+
+    // === Fungsi Tambah Produk (pakai Spread Operator) ===
+    function tambahProduk(id, nama, harga) {
+      const produkBaru = { id, nama, harga };
+      produkList = [...produkList, produkBaru]; // spread
+      tampilkanProduk();
+    }
+
+    // === Fungsi Hapus Produk (pakai Rest Parameter) ===
+    function hapusProduk(...id) {
+      produkList = produkList.filter(p => !id.includes(p.id));
+      tampilkanProduk();
+    }
+
+    // === Fungsi Tampilkan Produk (pakai Destructuring) ===
+    function tampilkanProduk() {
+      const container = document.getElementById("daftarProduk");
+      container.innerHTML = "<h3>Daftar Produk</h3>";
+      produkList.forEach(({id, nama, harga}) => {
+        const div = document.createElement("div");
+        div.className = "produk";
+        div.innerHTML = `
+          <strong>${id}. ${nama}</strong> - Rp${harga.toLocaleString()} 
+          <button onclick="hapusProduk(${id})">Hapus</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // === Event Listener untuk form tambah produk ===
+    document.getElementById("formProduk").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const id = parseInt(document.getElementById("idProduk").value);
+      const nama = document.getElementById("namaProduk").value;
+      const harga = parseInt(document.getElementById("hargaProduk").value);
+
+      tambahProduk(id, nama, harga);
+      e.target.reset();
+    });
+
+    // === Tampilkan produk awal ===
+    tampilkanProduk();
+  </script>
+</body>
+</html>
